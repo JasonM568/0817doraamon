@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+@theme {
+  --color-dora-blue: #0095d9;
+  --color-dora-blue-deep: #00619c;
+  --color-dora-blue-ink: #062f4c;
+  --color-dora-red: #e60012;
+  --color-dora-yellow: #ffd900;
+  --color-dora-pink: #f19ec2;
+  --color-paper: #f7f4ec;
+  --color-paper-dim: #efeade;
+  --color-ink: #14202b;
+  --color-ink-soft: #4a5a68;
+  --color-line: #ddd6c7;
+
+  --font-sans: var(--font-noto-tc), system-ui, sans-serif;
+  --font-display: var(--font-rounded), var(--font-noto-tc), system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 紙質底紋：極細的網點，讓大面積底色不死板 */
+.paper-grain {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(20, 32, 43, 0.055) 1px,
+    transparent 0
+  );
+  background-size: 14px 14px;
+}
+
+.sky-grain {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.13) 1px,
+    transparent 0
+  );
+  background-size: 16px 16px;
+}
+
+/* 直排小標的字距 */
+.tracking-label {
+  letter-spacing: 0.18em;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-rise {
+    animation: none;
+  }
+}
+
+::selection {
+  background: var(--color-dora-yellow);
+  color: var(--color-ink);
 }
